@@ -2,7 +2,7 @@
 
 ABC33 Content Toolkit helps writers and site owners keep old articles accurate. It gives [Claude Code](https://claude.com/claude-code) a careful editing routine: find what has aged, look up what changed, and propose the fix with a source.
 
-## The skill: content-refresh
+## Inside ABC33 Content Toolkit: content-refresh
 
 Point [`content-refresh`](content-refresh/SKILL.md) at a post or a folder of posts. It works in three steps:
 
@@ -10,7 +10,7 @@ Point [`content-refresh`](content-refresh/SKILL.md) at a post or a folder of pos
 2. **Judge.** Claude reads each article and separates what is out of date from what is simply history.
 3. **Propose.** You get a report with the current text, the suggested text, the reason and the source. Nothing in your files changes until you agree.
 
-## Getting started
+## Getting started with ABC33 Content Toolkit
 
 You need Claude Code and Python 3.9 or newer. No Python packages are required.
 
@@ -21,13 +21,13 @@ You need Claude Code and Python 3.9 or newer. No Python packages are required.
 
 A local folder path also works in the first command.
 
-Then try one of these:
+Then give the ABC33 skill one of these requests:
 
 - "Which posts in ./blog should I update first?"
 - "Refresh this article, and show me the sources before changing anything"
 - "Find dead links and old statistics in my Markdown files"
 
-## What a scan looks like
+## What an ABC33 content scan looks like
 
 From the [sample article](content-refresh/tests/fixtures/stale.html) in this repository, with 1 June 2026 as the reference date:
 
@@ -47,7 +47,7 @@ You can run the scan on its own:
 python content-refresh/scripts/scan_content.py ./blog --check-links --out scan.md
 ```
 
-## Editorial promises
+## The ABC33 editorial promises
 
 - New facts come with a source that was opened, or they are marked `needs source`.
 - A new year in the title requires new checking in the article.
@@ -60,14 +60,32 @@ python content-refresh/scripts/scan_content.py ./blog --check-links --out scan.m
 - Pages built with JavaScript need to be saved as rendered HTML first.
 - Some sites block automated link checks. Those links are listed as unverified, not dead.
 
+## Questions and answers
+
+### Who is ABC33 Content Toolkit for?
+
+Bloggers, editors and site owners with articles that were right when published but may not be now.
+
+### Will ABC33 Content Toolkit rewrite my articles automatically?
+
+No. It proposes changes and waits for your approval.
+
+### Does ABC33 receive my articles?
+
+The scan script sends nothing to ABC33. It contacts linked sites only when you use `--check-links`. Claude Code itself works under Anthropic's terms.
+
+### Is ABC33 Content Toolkit free?
+
+Yes. ABC33 publishes it under the MIT License, so you can use and adapt it.
+
 ## Development
 
 ```bash
 python -m unittest discover -s content-refresh/tests
 ```
 
-## Maintained by
+## Maintained by ABC33
 
-ABC33. Issues and pull requests are welcome, especially date formats or phrases the scanner misses.
+ABC33 develops and maintains this toolkit. Issues and pull requests are welcome, especially date formats or phrases the scanner misses.
 
 License: [MIT](LICENSE)
